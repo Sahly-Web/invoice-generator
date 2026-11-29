@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invoice Generator | Sahly Web</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#0f1b2d;--mut:#64748b;--pri:#0ea5e9;--pri2:#0369a1;--bd:#e2e8f0;--ok:#16a34a;--bad:#dc2626;--sh:0 4px 20px rgba(15,27,45,.08)}
+[data-theme=dark]{--bg:#050d1f;--card:#0d1a33;--tx:#e6f0ff;--mut:#8aa0c0;--bd:#1b2c4d;--sh:0 4px 20px rgba(0,0,0,.4)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#22d3ee,#0369a1);display:inline-block}
+main{max-width:1100px;margin:0 auto;padding:24px}h1{margin:0 0 4px;font-size:26px}p.sub{margin:0 0 20px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:var(--sh)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;background:var(--pri);color:#fff}button:hover{background:var(--pri2)}
+button.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.ghost:hover{background:var(--bg)}button.bad{background:var(--bad)}button.sm{padding:5px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd);font-size:14px}th{color:var(--mut);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--bg);border:1px solid var(--bd)}
+.stat{font-size:26px;font-weight:700}.mut{color:var(--mut)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.ok{color:var(--ok)}.neg{color:var(--bad)}.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar>b{display:block;height:100%;background:var(--pri)}
+footer{text-align:center;color:var(--mut);padding:30px;font-size:13px}
+@media print{header,footer,.noprint{display:none!important}body{background:#fff;color:#000}}
+</style></head><body>
+<header><div class="brand"><i></i><span>Sahly Web</span></div><button id="tt" class="ghost sm" title="Day / night">Day / Night</button></header>
+<main><h1>Invoice Generator</h1><p class="sub">Build an invoice, print it as PDF, and keep a history of saved invoices.</p>
+<div class="grid g2"><div class="card"><div class="row"><div style="flex:1"><label>From</label><input id="fr" value="Sahly Web"></div><div style="flex:1"><label>Bill to</label><input id="to" placeholder="Client name"></div></div>
+<div class="row"><div style="flex:1"><label>Invoice #</label><input id="no"></div><div style="flex:1"><label>Date</label><input type="date" id="dt"></div></div>
+<table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody id="rows"></tbody></table><p><button class="ghost sm" id="add">+ Add line</button></p>
+<div class="row"><div style="flex:1"><label>Tax %</label><input type="number" id="tx" value="14"></div><div style="flex:1"><label>Discount %</label><input type="number" id="ds" value="0"></div></div></div>
+<div class="card" id="pv"><h3>Invoice <span id="pn"></span></h3><div class="mut" id="pm"></div><table id="pt"></table><div class="row sp"><span class=mut>Subtotal</span><b id="s1"></b></div><div class="row sp"><span class=mut>Discount</span><b id="s2"></b></div><div class="row sp"><span class=mut>Tax</span><b id="s3"></b></div><div class="row sp"><span>Total</span><span class="stat" id="s4"></span></div>
+<p class="noprint row"><button id="pr">Print / PDF</button><button class="ghost" id="sv">Save</button></p></div></div>
+<div class="card noprint" style="margin-top:16px"><h3>History</h3><table><tbody id="hs"></tbody></table></div></main><footer>Built by Sahly Web. Fast, modern websites and web systems.</footer>
+<script>const K='inv_';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('sw_'+K+k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem('sw_'+K+k,JSON.stringify(v))};
+const uid=()=>Math.random().toString(36).slice(2,9),money=n=>'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function theme(t){document.documentElement.dataset.theme=t;localStorage.setItem('sw_theme',t)}
+theme(localStorage.getItem('sw_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#tt').onclick=()=>theme(document.documentElement.dataset.theme=='dark'?'light':'dark');
+function csv(name,rows){const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;a.click()}
+
+
+let L=[{d:'Website design',q:1,p:800},{d:'Hosting (1 year)',q:1,p:120}],H=store.get('h',[]);$('#dt').value=new Date().toISOString().slice(0,10);$('#no').value='INV-'+(1001+H.length);
+function rows(){$('#rows').innerHTML=L.map((l,i)=>`<tr><td><input data-i=${i} data-k=d value="${esc(l.d)}"></td><td><input data-i=${i} data-k=q type=number value=${l.q} style="width:70px"></td><td><input data-i=${i} data-k=p type=number value=${l.p} style="width:100px"></td><td><button class="sm bad" data-x=${i}>x</button></td></tr>`).join('');
+$$('#rows input').forEach(x=>x.oninput=()=>{L[x.dataset.i][x.dataset.k]=x.dataset.k=='d'?x.value:+x.value;calc()});$$('[data-x]').forEach(b=>b.onclick=()=>{L.splice(b.dataset.x,1);rows();calc()})}
+function tot(){const s=L.reduce((a,l)=>a+l.q*l.p,0),d=s*$('#ds').value/100,t=(s-d)*$('#tx').value/100;return[s,d,t,s-d+t]}
+function calc(){const[a,b,c,d]=tot();$('#pn').textContent=$('#no').value;$('#pm').innerHTML=esc($('#fr').value)+' &rarr; '+esc($('#to').value||'Client')+' | '+$('#dt').value;$('#pt').innerHTML=L.map(l=>`<tr><td>${esc(l.d)}</td><td>${l.q} x ${money(l.p)}</td><td>${money(l.q*l.p)}</td></tr>`).join('');$('#s1').textContent=money(a);$('#s2').textContent='-'+money(b);$('#s3').textContent=money(c);$('#s4').textContent=money(d)}
+function hist(){$('#hs').innerHTML=H.map((h,i)=>`<tr><td>${esc(h.no)}</td><td>${esc(h.to)}</td><td>${h.dt}</td><td>${money(h.t)}</td><td><button class="sm ghost" data-l=${i}>Load</button></td></tr>`).join('')||'<tr><td class=mut>No saved invoices</td></tr>';$$('[data-l]').forEach(b=>b.onclick=()=>{const h=H[b.dataset.l];L=h.L;$('#no').value=h.no;$('#to').value=h.to;$('#dt').value=h.dt;$('#tx').value=h.tx;$('#ds').value=h.ds;rows();calc()})}
+$('#add').onclick=()=>{L.push({d:'',q:1,p:0});rows()};$$('#tx,#ds,#fr,#to,#no,#dt').forEach(x=>x.oninput=calc);$('#pr').onclick=()=>print();
+$('#sv').onclick=()=>{H.unshift({no:$('#no').value,to:$('#to').value,dt:$('#dt').value,tx:$('#tx').value,ds:$('#ds').value,L:JSON.parse(JSON.stringify(L)),t:tot()[3]});store.set('h',H);$('#no').value='INV-'+(1001+H.length);hist();calc()};rows();calc();hist();</script></body></html>
