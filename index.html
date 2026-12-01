@@ -1,62 +1,69 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Invoice Generator | Sahly Web</title><style>
-:root{--bg:#f4f7fb;--card:#fff;--tx:#0f1b2d;--mut:#64748b;--pri:#0ea5e9;--pri2:#0369a1;--bd:#e2e8f0;--ok:#16a34a;--bad:#dc2626;--sh:0 4px 20px rgba(15,27,45,.08)}
-[data-theme=dark]{--bg:#050d1f;--card:#0d1a33;--tx:#e6f0ff;--mut:#8aa0c0;--bd:#1b2c4d;--sh:0 4px 20px rgba(0,0,0,.4)}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#22d3ee,#0369a1);display:inline-block}
-main{max-width:1100px;margin:0 auto;padding:24px}h1{margin:0 0 4px;font-size:26px}p.sub{margin:0 0 20px;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:var(--sh)}
-.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
-button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;background:var(--pri);color:#fff}button:hover{background:var(--pri2)}
-button.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.ghost:hover{background:var(--bg)}button.bad{background:var(--bad)}button.sm{padding:5px 10px;font-size:13px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd);font-size:14px}th{color:var(--mut);font-weight:600}
-.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--bg);border:1px solid var(--bd)}
-.stat{font-size:26px;font-weight:700}.mut{color:var(--mut)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
-.ok{color:var(--ok)}.neg{color:var(--bad)}.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar>b{display:block;height:100%;background:var(--pri)}
-footer{text-align:center;color:var(--mut);padding:30px;font-size:13px}
-@media print{header,footer,.noprint{display:none!important}body{background:#fff;color:#000}}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>منشئ فواتير — نموذج تجريبي | Sahly Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+<style>
+:root{--navy:#0D3B66;--blue:#3A86FF;--ice:#F4F8FC;--ice2:#E0F0FF;--ink:#0f2745;--mut:#4a6684;--bd:#dce8f4;--bad:#c0392b;--sh:0 14px 34px -18px rgba(13,59,102,.25);--ease:cubic-bezier(.22,.61,.2,1)}
+*{box-sizing:border-box}.g2>div,.layout>*{min-width:0}body{overflow-x:hidden;margin:0;font-family:Cairo,"Segoe UI",Tahoma,sans-serif;background:var(--ice);color:var(--ink);line-height:1.7}
+button{font:inherit;cursor:pointer}bdi{unicode-bidi:isolate}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demobar{background:var(--navy);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:7px 14px}.demobar a{color:#bcd8ff;text-decoration:underline}
+header.top{background:#fff;border-bottom:1px solid var(--bd)}.topin{display:flex;align-items:center;gap:12px;padding-block:12px}.brand{font-weight:900;font-size:20px;color:var(--navy);flex:1;white-space:nowrap}.brand span{color:var(--blue)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:15px;transition:transform .25s var(--ease),background .25s}.btn:hover{transform:translateY(-2px)}.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border-color:var(--bd)}.btn.sm{min-height:36px;padding:0 14px;font-size:13.5px}
+.intro{padding:30px 0 6px}.intro h1{margin:0;font-size:clamp(26px,4vw,36px);color:var(--navy);font-weight:900}.intro p{margin:4px 0 0;color:var(--mut)}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:22px;margin:18px 0 60px;align-items:start}
+.card{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:22px;box-shadow:var(--sh);margin-bottom:18px}.card h2{margin:0 0 12px;font-size:19px;color:var(--navy)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-weight:700;font-size:13.5px;margin:8px 0 3px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink);min-height:44px}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,134,255,.18)}input.bad{border-color:var(--bad)}.err{color:var(--bad);font-size:13px;min-height:18px}
+.items .h,.items .r{display:grid;grid-template-columns:2.4fr .8fr 1fr 1fr 40px;gap:8px;align-items:center}.items .h{font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:4px}.items .r{margin-bottom:8px}.items .tot{font-weight:800;color:var(--navy);text-align:center}
+.del{border:0;background:var(--ice2);color:var(--navy);width:36px;height:36px;border-radius:50%;font-size:16px}
+.sum{position:sticky;top:14px}.row{display:flex;justify-content:space-between;margin:6px 0;color:var(--mut)}.row.g{border-top:1.5px solid var(--bd);padding-top:10px;margin-top:10px;font-size:22px;font-weight:900;color:var(--navy)}
+.hist .it{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14px}.hist b{color:var(--navy)}
+#inv{display:none}
+.paper{background:#fff;color:#111;padding:36px;max-width:780px;margin:0 auto}.paper h1{margin:0;color:var(--navy);font-size:30px}.paper table{width:100%;border-collapse:collapse;margin:20px 0}.paper th{background:var(--navy);color:#fff;padding:8px;text-align:right}.paper td{padding:8px;border-bottom:1px solid #dce8f4}.paper .t{text-align:left;font-size:15px;line-height:2}
+.modal{position:fixed;inset:0;background:rgba(10,30,55,.55);z-index:50;display:none;overflow:auto;padding:20px}.modal.open{display:block}.modal .box{max-width:820px;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden}.modal .bar{display:flex;gap:8px;padding:12px 16px;background:var(--ice);border-bottom:1px solid var(--bd)}
+footer.pg{background:var(--navy);color:#bcd0e8;padding:24px 0;font-size:13.5px;text-align:center}footer.pg a{color:#fff}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sum{position:static}.items .h{display:none}.items .r{grid-template-columns:1fr 1fr;padding:10px;border:1.5px solid var(--bd);border-radius:14px}.items .r .nm{grid-column:1/-1}.items .r .tot,.items .r .del{align-self:center}}
+@media print{body *{visibility:hidden}.modal,.modal *{visibility:visible}.modal{position:absolute;inset:0;background:#fff;padding:0}.modal .bar{display:none}.modal .box{border-radius:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div dir="rtl" lang="ar" style="background:#0D3B66;color:#fff;text-align:center;font:600 13px/1.6 Tahoma,Arial,sans-serif;padding:6px 12px">نموذج تجريبي من سهلي ويب — المحتوى والبيانات للعرض فقط · <a href="https://sahly-web.github.io/sahlyweb/" style="color:#9fc6ff">الموقع الرئيسي</a></div><header><div class="brand"><i></i><span>Sahly Web</span></div><button id="tt" class="ghost sm" title="Day / night">Day / Night</button></header>
-<main><h1>Invoice Generator</h1><p class="sub">Build an invoice, print it as PDF, and keep a history of saved invoices.</p>
-<div class="grid g2"><div class="card"><div class="row"><div style="flex:1"><label>From</label><input id="fr" value="Sahly Web"></div><div style="flex:1"><label>Bill to</label><input id="to" placeholder="Client name"></div></div>
-<div class="row"><div style="flex:1"><label>Invoice #</label><input id="no"></div><div style="flex:1"><label>Date</label><input type="date" id="dt"></div></div>
-<table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody id="rows"></tbody></table><p><button class="ghost sm" id="add">+ Add line</button></p>
-<div class="row"><div style="flex:1"><label>Tax %</label><input type="number" id="tx" value="14"></div><div style="flex:1"><label>Discount %</label><input type="number" id="ds" value="0"></div></div></div>
-<div class="card" id="pv"><h3>Invoice <span id="pn"></span></h3><div class="mut" id="pm"></div><table id="pt"></table><div class="row sp"><span class=mut>Subtotal</span><b id="s1"></b></div><div class="row sp"><span class=mut>Discount</span><b id="s2"></b></div><div class="row sp"><span class=mut>Tax</span><b id="s3"></b></div><div class="row sp"><span>Total</span><span class="stat" id="s4"></span></div>
-<p class="noprint row"><button id="pr">Print / PDF</button><button class="ghost" id="sv">Save</button></p></div></div>
-<div class="card noprint" style="margin-top:16px"><h3>History</h3><table><tbody id="hs"></tbody></table></div></main><footer>Built by Sahly Web. Fast, modern websites and web systems. · <a href="https://sahly-web.github.io/sahlyweb/NOTICE" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">الرخص والاعتمادات</a></footer>
-<script>const K='inv_';
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const APP='invoice-generator',API='https://script.google.com/macros/s/AKfycbwpT0Amo_Xc-Fg2Ik3J-rYIIhc0HmmiUy5IYveNik9T4Whx3B68ebyV0zc1dE0thWKNbQ/exec',SHEET='https://docs.google.com/spreadsheets/d/1DEe8CBgGPQYeLc4P7_PVi6yd8ayhCEQHlxgdFUxl5Ec/edit';
-const store=(()=>{
-const lk=k=>'sw_'+K+k,cache={},pushed={},dirty={},canon=v=>JSON.stringify(v,(a,x)=>x&&typeof x=='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,y)=>(o[y]=x[y],o),{}):x);
-let ready=false,timer=null,busy=false,state='load';
-const sx=document.createElement('a');sx.id='sx';sx.target='_blank';sx.rel='noopener';sx.href=SHEET;sx.style.cssText='font-size:12px;color:var(--mut);margin-right:12px;text-decoration:none;border:1px solid var(--bd);border-radius:99px;padding:3px 10px;white-space:nowrap';sx.title='Demo data is saved to a public Google Sheet. Please do not enter real personal data. Click to open the sheet.';
-const hd=document.querySelector('header');const tt=document.getElementById('tt');const wrap=document.createElement('div');wrap.style.cssText='display:flex;align-items:center';tt.parentNode.insertBefore(wrap,tt);wrap.appendChild(sx);wrap.appendChild(tt);
-function show(s){state=s;sx.textContent={load:'\u2601 Connecting to Google Sheets...',ok:'\u2601 Saved to Google Sheets \u2713',save:'\u2601 Saving to Google Sheets...',off:'\u2601 Offline: saved in this browser'}[s]}
-show('load');
-const rd=(k,d)=>{try{const v=localStorage.getItem(lk(k));return v==null?d:JSON.parse(v)}catch(e){return d}};
-async function api(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(body?API:API+'?app='+APP,body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
-async function flush(){if(busy||!ready)return;busy=true;try{for(const k of Object.keys(dirty)){const v=cache[k];delete dirty[k];if(v==null)continue;const c=canon(v);if(pushed[k]===c)continue;show('save');const r=await api({app:APP,key:k,data:v});if(!r.ok)throw new Error(r.error);pushed[k]=c}show('ok')}catch(e){show('off');console.warn('Sheets sync failed',e)}busy=false;if(Object.keys(dirty).length&&state!='off')timer=setTimeout(flush,700)}
-function q(){clearTimeout(timer);timer=setTimeout(flush,700)}
-(async()=>{try{const r=await api();if(!r.ok)throw new Error(r.error);let adopt=false;for(const k of Object.keys(r.data)){const rv=r.data[k];if(rv==null){if(cache[k]!=null)dirty[k]=1;continue}pushed[k]=canon(rv);if(canon(rv)!==canon(cache[k]??null)){if(!sessionStorage.getItem('swrl_'+APP)){localStorage.setItem(lk(k),JSON.stringify(rv));adopt=true}else{dirty[k]=1}}}
-if(adopt){sessionStorage.setItem('swrl_'+APP,'1');location.reload();return}ready=true;show('ok');if(Object.keys(dirty).length)flush()}catch(e){ready=false;show('off');console.warn('Sheets load failed',e)}})();
-return{get:(k,d)=>{const v=rd(k,d);if(cache[k]===undefined)cache[k]=v;return v},set:(k,v)=>{cache[k]=v;localStorage.setItem(lk(k),JSON.stringify(v));dirty[k]=1;if(ready)q()},retry:()=>{ready=true;flush()}}})();
-const uid=()=>Math.random().toString(36).slice(2,9),money=n=>'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function theme(t){document.documentElement.dataset.theme=t;localStorage.setItem('sw_theme',t)}
-theme(localStorage.getItem('sw_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
-$('#tt').onclick=()=>theme(document.documentElement.dataset.theme=='dark'?'light':'dark');
-function csv(name,rows){const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;a.click()}
-
-
-let L=[{d:'Website design',q:1,p:800},{d:'Hosting (1 year)',q:1,p:120}],H=store.get('h',[]);$('#dt').value=new Date().toISOString().slice(0,10);$('#no').value='INV-'+(1001+H.length);
-function rows(){$('#rows').innerHTML=L.map((l,i)=>`<tr><td><input data-i=${i} data-k=d value="${esc(l.d)}"></td><td><input data-i=${i} data-k=q type=number value=${l.q} style="width:70px"></td><td><input data-i=${i} data-k=p type=number value=${l.p} style="width:100px"></td><td><button class="sm bad" data-x=${i}>x</button></td></tr>`).join('');
-$$('#rows input').forEach(x=>x.oninput=()=>{L[x.dataset.i][x.dataset.k]=x.dataset.k=='d'?x.value:+x.value;calc()});$$('[data-x]').forEach(b=>b.onclick=()=>{L.splice(b.dataset.x,1);rows();calc()})}
-function tot(){const s=L.reduce((a,l)=>a+l.q*l.p,0),d=s*$('#ds').value/100,t=(s-d)*$('#tx').value/100;return[s,d,t,s-d+t]}
-function calc(){const[a,b,c,d]=tot();$('#pn').textContent=$('#no').value;$('#pm').innerHTML=esc($('#fr').value)+' &rarr; '+esc($('#to').value||'Client')+' | '+$('#dt').value;$('#pt').innerHTML=L.map(l=>`<tr><td>${esc(l.d)}</td><td>${l.q} x ${money(l.p)}</td><td>${money(l.q*l.p)}</td></tr>`).join('');$('#s1').textContent=money(a);$('#s2').textContent='-'+money(b);$('#s3').textContent=money(c);$('#s4').textContent=money(d)}
-function hist(){$('#hs').innerHTML=H.map((h,i)=>`<tr><td>${esc(h.no)}</td><td>${esc(h.to)}</td><td>${h.dt}</td><td>${money(h.t)}</td><td><button class="sm ghost" data-l=${i}>Load</button></td></tr>`).join('')||'<tr><td class=mut>No saved invoices</td></tr>';$$('[data-l]').forEach(b=>b.onclick=()=>{const h=H[b.dataset.l];L=h.L;$('#no').value=h.no;$('#to').value=h.to;$('#dt').value=h.dt;$('#tx').value=h.tx;$('#ds').value=h.ds;rows();calc()})}
-$('#add').onclick=()=>{L.push({d:'',q:1,p:0});rows()};$$('#tx,#ds,#fr,#to,#no,#dt').forEach(x=>x.oninput=calc);$('#pr').onclick=()=>print();
-$('#sv').onclick=()=>{H.unshift({no:$('#no').value,to:$('#to').value,dt:$('#dt').value,tx:$('#tx').value,ds:$('#ds').value,L:JSON.parse(JSON.stringify(L)),t:tot()[3]});store.set('h',H);$('#no').value='INV-'+(1001+H.length);hist();calc()};rows();calc();hist();</script></body></html>
+<div class="demobar">نموذج تجريبي بيانات وهمية للعرض فقط ولا يتم إرسال أي فاتورة · <a href="https://sahly-web.github.io/sahlyweb/">سهلي ويب</a></div>
+<header class="top"><div class="wrap topin"><div class="brand">فواتير <span>سهلي</span></div></div></header>
+<div class="wrap"><div class="intro"><h1>أنشئ فاتورة احترافية في دقيقة</h1><p>اكتب بيانات العميل والبنود، والحساب بيتم تلقائيا، وبعدها اطبع أو احفظ PDF.</p></div>
+<div class="layout"><div>
+<div class="card"><h2>بيانات الفاتورة</h2><div class="g2"><div><label for="co">اسم شركتك</label><input id="co" value="شركة المثال للخدمات"></div><div><label for="no">رقم الفاتورة</label><input id="no" dir="ltr"></div><div><label for="cl">اسم العميل</label><input id="cl" autocomplete="off"><div class="err" data-e="cl"></div></div><div><label for="cp">موبايل العميل</label><input id="cp" dir="ltr" inputmode="numeric" placeholder="01XXXXXXXXX"><div class="err" data-e="cp"></div></div><div><label for="dt">تاريخ الإصدار</label><input id="dt" type="date"></div><div><label for="du">تاريخ الاستحقاق</label><input id="du" type="date"><div class="err" data-e="du"></div></div></div></div>
+<div class="card items"><h2>البنود</h2><div class="h"><span>الوصف</span><span>الكمية</span><span>السعر</span><span>الإجمالي</span><span></span></div><div id="rows"></div><div class="err" data-e="it"></div><button class="btn ghost sm" id="add">+ إضافة بند</button></div>
+<div class="card"><h2>الضريبة والخصم</h2><div class="g2"><div><label for="tx">نسبة الضريبة %</label><input id="tx" type="number" min="0" max="100" value="14" inputmode="decimal"><div class="err" data-e="tx"></div></div><div><label for="ds">الخصم (ج.م)</label><input id="ds" type="number" min="0" value="0" inputmode="decimal"><div class="err" data-e="ds"></div></div></div><label for="nt">ملاحظات</label><textarea id="nt" rows="2">شكرا لتعاملكم معنا.</textarea></div></div>
+<aside><div class="card sum"><h2>الإجمالي</h2><div class="row"><span>المجموع</span><bdi id="s1">0</bdi></div><div class="row"><span>الخصم</span><bdi id="s2">0</bdi></div><div class="row"><span>الضريبة</span><bdi id="s3">0</bdi></div><div class="row g"><span>الصافي</span><bdi id="s4">0</bdi></div><button class="btn pri" style="width:100%;margin-top:12px" id="prev">معاينة وطباعة</button><button class="btn ghost" style="width:100%;margin-top:8px" id="save">حفظ في السجل</button><div class="err" id="msg" style="color:var(--navy)"></div></div>
+<div class="card hist"><h2>السجل</h2><div id="hist"></div></div></aside></div></div>
+<footer class="pg">نموذج تجريبي من <a href="https://sahly-web.github.io/sahlyweb/">سهلي ويب</a> · البيانات تُحفظ في متصفحك فقط</footer>
+<div class="modal" id="md"><div class="box"><div class="bar"><button class="btn pri sm" id="pr">طباعة / حفظ PDF</button><button class="btn ghost sm" id="cl2">إغلاق</button></div><div class="paper" id="paper"></div></div></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fm=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';
+let rows=[{d:'تصميم صفحة هبوط',q:1,p:1500},{d:'استضافة سنة',q:1,p:600}];
+const hist=()=>JSON.parse(localStorage.getItem('sw_inv')||'[]');
+const num=v=>parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)))||0;
+function init(){const t=new Date(),d=new Date(t);d.setDate(d.getDate()+14);const iso=x=>x.toISOString().slice(0,10);$('#dt').value=iso(t);$('#du').value=iso(d);$('#no').value='INV-'+String(1001+hist().length);drawRows();calc();drawHist()}
+function drawRows(){$('#rows').innerHTML=rows.map((r,i)=>`<div class="r"><input class="nm" data-i="${i}" data-k="d" value="${esc(r.d)}" placeholder="وصف البند" aria-label="الوصف"><input data-i="${i}" data-k="q" type="number" min="0" value="${r.q}" aria-label="الكمية" inputmode="decimal"><input data-i="${i}" data-k="p" type="number" min="0" value="${r.p}" aria-label="السعر" inputmode="decimal"><div class="tot"><bdi>${fm(r.q*r.p)}</bdi></div><button class="del" data-x="${i}" aria-label="حذف">✕</button></div>`).join('')}
+function tot(){const s=rows.reduce((a,r)=>a+(+r.q||0)*(+r.p||0),0),ds=Math.min(num($('#ds').value),s),tx=(s-ds)*num($('#tx').value)/100;return{s,ds,tx,n:s-ds+tx}}
+function calc(){const t=tot();$('#s1').textContent=fm(t.s);$('#s2').textContent='− '+fm(t.ds);$('#s3').textContent=fm(t.tx);$('#s4').textContent=fm(t.n);
+document.querySelectorAll('.r .tot').forEach((e,i)=>e.innerHTML='<bdi>'+fm((+rows[i].q||0)*(+rows[i].p||0))+'</bdi>')}
+function drawHist(){const h=hist();$('#hist').innerHTML=h.length?h.map((x,i)=>`<div class="it"><div><b><bdi>${x.no}</bdi></b><br>${esc(x.cl)}</div><div><bdi>${fm(x.n)}</bdi><br><button class="btn ghost sm" data-d="${i}">حذف</button></div></div>`).join(''):'<div class="err" style="color:var(--mut)">لا توجد فواتير محفوظة.</div>'}
+function valid(){const E={},v=id=>$('#'+id).value.trim();
+if(v('cl').length<3)E.cl='اكتب اسم العميل (٣ حروف على الأقل)';
+const p=v('cp').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(p&&!/^01[0125]\d{8}$/.test(p))E.cp='رقم موبايل مصري صحيح من ١١ رقم، يبدأ بـ 01';
+if(v('du')&&v('dt')&&v('du')<v('dt'))E.du='تاريخ الاستحقاق قبل تاريخ الإصدار';
+const tx=num($('#tx').value);if(tx<0||tx>100)E.tx='النسبة بين ٠ و ١٠٠';if(num($('#ds').value)<0)E.ds='الخصم لا يكون سالبا';
+const ok=rows.filter(r=>r.d.trim()&&+r.q>0&&+r.p>=0);if(!ok.length||ok.length<rows.length)E.it='كل بند يحتاج وصفا وكمية أكبر من صفر وسعرا صحيحا';
+document.querySelectorAll('[data-e]').forEach(e=>{e.textContent=E[e.dataset.e]||'';const i=$('#'+e.dataset.e);if(i)i.classList.toggle('bad',!!E[e.dataset.e])});return!Object.keys(E).length}
+function paper(){const t=tot(),v=id=>$('#'+id).value;return`<div style="display:flex;justify-content:space-between"><div><h1>فاتورة</h1><div><bdi>${esc(v('no'))}</bdi></div></div><div style="text-align:left"><b>${esc(v('co'))}</b><br>تاريخ الإصدار: <bdi>${v('dt')}</bdi><br>الاستحقاق: <bdi>${v('du')}</bdi></div></div><p><b>إلى:</b> ${esc(v('cl'))} <bdi>${esc(v('cp'))}</bdi></p><table><tr><th>الوصف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>${rows.map(r=>`<tr><td>${esc(r.d)}</td><td><bdi>${r.q}</bdi></td><td><bdi>${fm(+r.p)}</bdi></td><td><bdi>${fm(r.q*r.p)}</bdi></td></tr>`).join('')}</table><div class="t">المجموع: <bdi>${fm(t.s)}</bdi><br>الخصم: <bdi>${fm(t.ds)}</bdi><br>الضريبة (${num(v('tx'))}%): <bdi>${fm(t.tx)}</bdi><br><b style="font-size:19px">الصافي: <bdi>${fm(t.n)}</bdi></b></div><p>${esc(v('nt'))}</p><p style="color:#4a6684;font-size:12px">فاتورة نموذجية للعرض فقط من سهلي ويب.</p>`}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.i!==undefined){rows[+t.dataset.i][t.dataset.k]=t.dataset.k=='d'?t.value:num(t.value);calc()}else if(t.id=='tx'||t.id=='ds')calc()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.id=='add'){rows.push({d:'',q:1,p:0});drawRows();calc()}
+if(t.dataset.x!==undefined){rows.splice(+t.dataset.x,1);if(!rows.length)rows.push({d:'',q:1,p:0});drawRows();calc()}
+if(t.id=='prev'&&valid()){$('#paper').innerHTML=paper();$('#md').classList.add('open')}
+if(t.id=='cl2')$('#md').classList.remove('open');if(t.id=='pr')window.print();
+if(t.id=='save'&&valid()){const h=hist();h.unshift({no:$('#no').value,cl:$('#cl').value.trim(),n:tot().n});localStorage.setItem('sw_inv',JSON.stringify(h));$('#msg').textContent='تم الحفظ في السجل.';$('#no').value='INV-'+String(1001+h.length);drawHist()}
+if(t.dataset.d!==undefined){const h=hist();h.splice(+t.dataset.d,1);localStorage.setItem('sw_inv',JSON.stringify(h));drawHist()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#md').classList.remove('open')});
+init();
+</script></body></html>
